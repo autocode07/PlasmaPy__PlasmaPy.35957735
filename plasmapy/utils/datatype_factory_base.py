@@ -93,17 +93,6 @@ class BasicRegistrationFactory:
             "_factory_validation_function"
         ] + additional_validation_functions
 
-    def __call__(self, *args, **kwargs):
-        """ Method for running the factory.
-
-        Arguments args and kwargs are passed through to the validation
-        function and to the constructor for the final type.
-        """
-
-        # Any preprocessing and massaging of inputs can happen here
-
-        return self._check_registered_widget(*args, **kwargs)
-
     def _check_registered_widget(self, *args, **kwargs):
 
         candidate_widget_types = list()
