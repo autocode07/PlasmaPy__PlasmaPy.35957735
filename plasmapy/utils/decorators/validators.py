@@ -15,7 +15,7 @@ from plasmapy.utils.decorators.helpers import preserve_signature
 from plasmapy.utils.exceptions import ImplicitUnitConversionWarning
 
 
-class ValidateQuantities(CheckUnits, CheckValues):
+class ValidateQuantities(CheckValues):
     """
     A decorator class to 'validate' -- control and convert -- the units and values
     of input and return arguments to a function or method.  Arguments are expected to

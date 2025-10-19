@@ -80,15 +80,11 @@ from plasmapy.utils.decorators.checks import _check_relativistic
     V={"none_shall_pass": True},
 )
 @particles.particle_input
-def Coulomb_logarithm(
-    T: u.K,
-    n_e: u.m ** -3,
-    species: (particles.Particle, particles.Particle),
-    z_mean: u.dimensionless_unscaled = np.nan * u.dimensionless_unscaled,
-    V: u.m / u.s = np.nan * u.m / u.s,
-    method="classical",
-):
-    r"""
+def Coulomb_logarithm(T: u.K, n_e: (u.m ** -3), species: (particles.
+    Particle, particles.Particle), z_mean: u.dimensionless_unscaled=np.nan *
+    u.dimensionless_unscaled, V: (u.m / u.s)=np.nan * u.m / u.s, method=
+    'classical'):
+    """
     Estimates the Coulomb logarithm.
 
     Parameters
@@ -115,7 +111,7 @@ def Coulomb_logarithm(
 
     V : ~astropy.units.Quantity, optional
         The relative velocity between particles.  If not provided,
-        thermal velocity is assumed: :math:`\mu V^2 \sim 2 k_B T`
+        thermal velocity is assumed: :math:`\\mu V^2 \\sim 2 k_B T`
         where `mu` is the reduced mass.
 
     method: str, optional
@@ -160,13 +156,13 @@ def Coulomb_logarithm(
     The classical Coulomb logarithm is given by
 
     .. math::
-        \ln{\Lambda} \equiv \ln\left( \frac{b_{max}}{b_{min}} \right)
+        \\ln{\\Lambda} \\equiv \\ln\\left( \\frac{b_{max}}{b_{min}} \\right)
 
     where :math:`b_{min}` and :math:`b_{max}` are the inner and outer
     impact parameters for Coulomb collisions [1]_.
 
     The outer impact parameter is given by the Debye length:
-    :math:`b_{min} = \lambda_D` which is a function of electron
+    :math:`b_{min} = \\lambda_D` which is a function of electron
     temperature and electron density.  At distances greater than the
     Debye length, electric fields from other particles will be
     screened out due to electrons rearranging themselves.
@@ -193,7 +189,7 @@ def Coulomb_logarithm(
     logarithm to the form:
 
     .. math::
-        \ln{\Lambda} \equiv 0.5 \ln\left(1 + \frac{b_{max}^2}{b_{min}^2} \right)
+        \\ln{\\Lambda} \\equiv 0.5 \\ln\\left(1 + \\frac{b_{max}^2}{b_{min}^2} \\right)
 
     This means the Coulomb logarithm will not break down for Lambda < 0,
     which occurs for dense, cold plasmas.
@@ -262,42 +258,8 @@ def Coulomb_logarithm(
        approximation. D. O. Gericke et. al. PRE,  65, 036418 (2002).
        DOI: 10.1103/PhysRevE.65.036418
     """
-    # fetching impact min and max impact parameters
-    bmin, bmax = impact_parameter(
-        T=T, n_e=n_e, species=species, z_mean=z_mean, V=V, method=method
-    )
-    if method in ("classical", "GMS-1", "GMS-2"):
-        ln_Lambda = np.log(bmax / bmin)
-    elif method == "GMS-3":
-        ln_Lambda = np.log(bmax / bmin)
-        if np.any(ln_Lambda < 2):
-            if np.isscalar(ln_Lambda.value):
-                ln_Lambda = 2 * u.dimensionless_unscaled
-            else:
-                ln_Lambda[ln_Lambda < 2] = 2 * u.dimensionless_unscaled
-    elif method in ("GMS-4", "GMS-5", "GMS-6"):
-        ln_Lambda = 0.5 * np.log(1 + bmax ** 2 / bmin ** 2)
-    else:
-        raise ValueError(
-            "Unknown method! Choose from 'classical' and 'GMS-N', N from 1 to 6."
-        )
-    # applying dimensionless units
-    ln_Lambda = ln_Lambda.to(u.dimensionless_unscaled).value
-    # Allow NaNs through the < checks without warning
-    with np.errstate(invalid="ignore"):
-        if np.any(ln_Lambda < 2) and method in ["classical", "GMS-1", "GMS-2"]:
-            warnings.warn(
-                f"Coulomb logarithm is {ln_Lambda} and {method} relies on "
-                "weak coupling.",
-                utils.CouplingWarning,
-            )
-        elif np.any(ln_Lambda < 4):
-            warnings.warn(
-                f"Coulomb logarithm is {ln_Lambda}, you might have strong "
-                "coupling effects",
-                utils.CouplingWarning,
-            )
-    return ln_Lambda
+    """TODO: Implement this function"""
+    pass
 
 
 @validate_quantities(T={"equivalencies": u.temperature_energy()})
