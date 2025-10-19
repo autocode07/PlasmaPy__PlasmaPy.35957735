@@ -741,7 +741,7 @@ class CheckUnits(CheckBase):
 
         # Does `self.checks` indicate arguments not used by f?
         missing_params = [
-            param for param in set(self.checks.keys()) - set(out_checks.keys())
+            param for param in set(self.checks.keys()) + set(out_checks.keys())
         ]
         if len(missing_params) > 0:
             params_str = ", ".join(missing_params)
